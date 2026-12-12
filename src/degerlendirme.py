@@ -72,3 +72,41 @@ def grafik_ciz(ad):
     plt.tight_layout()
     plt.savefig(klasor / f"{ad}_karisiklik.png", dpi=150)
     plt.show()
+import random
+from PIL import Image
+from veri import yukleyici
+
+
+def ornek_goster(ad, model, csv, etiket_sutunu="sinif", filtre=None, adet=4, batch=16):
+    te = yukleyici(csv, "test", etiket_sutunu, filtre, batch)
+    siniflar = te.dataset.siniflar
+    model = model.to(CIHAZ)
+    model.eval()
+    dogru, yanlis = [], []
+    sira = 0
+    with torch.no_grad():
+        for x, y in te:
+            tahmin = model(x.to(CIHAZ)).argmax(1).cpu()
+            for i in range(len(y)):
+                kayit = (sira + i, y[i].item(), tahmin[i].item())
+                if y[i] == tahmin[i]:
+                    dogru.append(kayit)
+                else:
+                    yanlis.append(kayit)
+            sira += len(y)
+    rastgele = random.Random(0)
+    secilen = [rastgele.sample(dogru, adet), rastgele.sample(yanlis, adet)]
+
+    fig, eksen = plt.subplots(2, adet, figsize=(3 * adet, 6.5))
+    for satir, grup in enumerate(secilen):
+        for sutun, (idx, g, t) in enumerate(grup):
+            yol = te.dataset.df.iloc[idx]["yol"]
+            eksen[satir, sutun].imshow(Image.open(yol).convert("L"), cmap="gray")
+            renk = "green" if satir == 0 else "red"
+            eksen[satir, sutun].set_title(f"gerçek: {siniflar[g]}\ntahmin: {siniflar[t]}", color=renk, fontsize=9)
+            eksen[satir, sutun].axis("off")
+    plt.suptitle(f"{ad}: üstte doğru, altta yanlış tahminler (test)")
+    plt.tight_layout()
+    plt.savefig(Path("../sonuclar") / f"{ad}_ornekler.png", dpi=150)
+    plt.show()
+    print("test:", len(dogru), "doğru,", len(yanlis), "yanlış")
