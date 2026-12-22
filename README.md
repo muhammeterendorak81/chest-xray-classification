@@ -22,6 +22,11 @@ Veri setlerini indirip `data/chest_xray` ve `data/covid19_radiography` klasörle
 3. `notebooks/03_modelleme.ipynb`: Veri Seti 2 modelleri
 4. `notebooks/04_veri1_modelleme.ipynb`: Veri Seti 1 modelleri
 5. `notebooks/05_karsilastirma.ipynb`: sonuç tabloları ve grafikler
+6. notebooks/06_ornekler.ipynb: doğru ve yanlış tahmin örnekleri
+7. notebooks/07_semalar.ipynb: iş akışı ve mimari şemaları
+8. notebooks/08_rapor_sekilleri.ipynb: rapor şekilleri
+9. notebooks/09_tekrarlar.ipynb: tekrarlı eğitimler
+10. notebooks/10_ozet.ipynb: ortalama ve standart sapma tablosu
 
 Kodlar `src/` klasöründe, sonuçlar `sonuclar/` klasöründe.
 
